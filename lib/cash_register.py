@@ -22,7 +22,9 @@ class CashRegister:
 
     def add_item(self, item, price, quantity=1):
         self.total += price * quantity
-        self.items.append(item)
+
+        for _ in range(quantity):
+            self.items.append(item)
 
         transaction = {
             "item": item,
@@ -40,6 +42,10 @@ class CashRegister:
         discount_amount = self.total * self.discount / 100
         self.total -= discount_amount
 
+        print(
+            f"After the discount, the total comes to ${self.total:g}."
+        )
+
     def void_last_transaction(self):
         if not self.previous_transactions:
             print("There is no transaction to void.")
@@ -51,4 +57,5 @@ class CashRegister:
             transaction["price"] * transaction["quantity"]
         )
 
-        self.items.pop()
+        for _ in range(transaction["quantity"]):
+            self.items.remove(transaction["item"])
